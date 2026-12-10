@@ -64,3 +64,659 @@
     color: #050505;
     background: #ffffff;
     padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  .class-title {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+  }
+
+  .clock {
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #ffffff;
+    margin: 6px 0 8px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .status {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #e5e5e5;
+    background: rgba(5, 5, 5, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    padding: 6px 12px;
+    border-radius: 10px;
+  }
+
+  .days-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 12px;
+    width: 100%;
+  }
+
+  .day-btn {
+    width: 100%;
+    height: 42px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(14, 14, 14, 0.85);
+    color: #b3b3b3;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .day-btn:active {
+    transform: scale(0.96);
+  }
+
+  .day-btn.active {
+    background: #ffffff;
+    color: #050505;
+    border-color: #ffffff;
+    box-shadow: 0 0 18px rgba(255, 255, 255, 0.25);
+  }
+
+  .day-panel {
+    display: none;
+  }
+
+  .day-panel.active {
+    display: block;
+  }
+
+  .lesson-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(12, 12, 12, 0.80);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 15px;
+    padding: 11px 13px;
+    margin-bottom: 8px;
+  }
+
+  .lesson-card.now {
+    background: #ffffff;
+    color: #050505;
+    border-color: #ffffff;
+    box-shadow: 0 0 24px rgba(255, 255, 255, 0.22);
+  }
+
+  .lesson-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .lesson-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .lesson-card.now .lesson-num {
+    background: #050505;
+    border-color: #050505;
+    color: #ffffff;
+  }
+
+  .lesson-info {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .lesson-name {
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.25;
+    color: #ffffff;
+  }
+
+  .lesson-card.now .lesson-name {
+    color: #050505;
+  }
+
+  .lesson-groups {
+    margin-top: 4px;
+    font-size: 12px;
+    line-height: 1.35;
+    color: #cccccc;
+  }
+
+  .lesson-card.now .lesson-groups {
+    color: #262626;
+  }
+
+  .lesson-time {
+    margin-top: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #999999;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lesson-card.now .lesson-time {
+    color: #404040;
+  }
+
+  .lesson-room {
+    background: rgba(5, 5, 5, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    color: #ffffff;
+    border-radius: 9px;
+    padding: 5px 9px;
+    font-size: 12px;
+    font-weight: 800;
+    text-align: right;
+    line-height: 1.3;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .lesson-card.now .lesson-room {
+    background: #050505;
+    border-color: #050505;
+    color: #ffffff;
+  }
+
+  .note {
+    margin-top: 10px;
+    text-align: center;
+    font-size: 11px;
+    color: #8c8c8c;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="bh-canvas"></canvas>
+<div class="vignette"></div>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="eyebrow">EVENT HORIZON • 8 «Л»</div>
+    <div class="class-title">Расписание 8 «Л»</div>
+    <div class="clock" id="clock">08:00:00</div>
+    <div class="status" id="status">8 уроков • 08:00–14:10</div>
+  </div>
+
+  <div class="days-grid" id="days-grid">
+    <button type="button" class="day-btn active" data-day="1">ПН</button>
+    <button type="button" class="day-btn" data-day="2">ВТ</button>
+    <button type="button" class="day-btn" data-day="3">СР</button>
+    <button type="button" class="day-btn" data-day="4">ЧТ</button>
+    <button type="button" class="day-btn" data-day="5">ПТ</button>
+  </div>
+
+  <!-- ПОНЕДЕЛЬНИК -->
+  <div class="day-panel active" id="panel-1">
+    <div class="lesson-card">
+      <div class="lesson-left">
+        <div class="lesson-num">1</div>
+        <div class="lesson-info">
+          <div class="lesson-name">Классн. час</div>
+          <div class="lesson-groups">Чукаева А.</div>
+          <div class="lesson-time">08:00 – 08:40</div>
+        </div>
+      </div>
+      <div class="lesson-room">каб. —</div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-left">
+        <div class="lesson-num">2</div>
+        <div class="lesson-info">
+          <div class="lesson-name">Казах. яз</div>
+          <div class="lesson-groups">1 гр: Касен А. • 2 гр: Мейрамбаева С.</div>
+          <div class="lesson-time">08:45 – 09:25</div>
+        </div>
+      </div>
+      <div class="lesson-room">1 гр: 311<br>2 гр: 312</div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-left">
+        <div class="lesson-num">3</div>
+        <div class="lesson-info">
+          <div class="lesson-name">Физ/ра</div>
+          <div class="lesson-groups">Сенбекулы К.</div>
+          <div class="lesson-time">09:35 – 10:15</div>
+        </div>
+      </div>
+      <div class="lesson-room">каб. —</div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-left">
+        <div class="lesson-num">4</div>
+        <div class="lesson-info">
+          <div class="lesson-name">География</div>
+          <div class="lesson-groups">Ещанова М.</div>
+          <div class="lesson-time">10:20 – 11:00</div>
+        </div>
+      </div>
+      <div class="lesson-room">каб. —</div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-left">
+        <div class="lesson-num">5</div>
+        <div class="lesson-info">
+          <div class="lesson-name">Химия</div>
+          <div class="lesson-groups">Анапиянова А.</div>
+          <div class="lesson-time">11:05 – 11:45</div>
+        </div>
+      </div>
+      <div class="lesson-room">каб. —</div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-left">
+        <div class="lesson-num">6</div>
+        <div class="lesson-info">
+          <div class="lesson-name">История К.</div>
+          <div class="lesson-groups">Нуралы Ж.</div>
+          <div class="lesson-time">11:55 – 12:35</div>
+        </div>
+      </div>
+      <div class="lesson-room">каб. 326</div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-left">
+        <div class="lesson-num">7</div>
+        <div class="lesson-info">
+          <div class="lesson-name">Алгебра</div>
+          <div class="lesson-groups">Насимулина А.</div>
+          <div class="lesson-time">12:40 – 13:20</div>
+        </div>
+      </div>
+      <div class="lesson-room">каб. —</div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-left">
+        <div class="lesson-num">8</div>
+        <div class="lesson-info">
+          <div class="lesson-name">—</div>
+          <div class="lesson-groups">Нет урока</div>
+          <div class="lesson-time">13:30 – 14:10</div>
+        </div>
+      </div>
+      <div class="lesson-room">—</div>
+    </div>
+  </div>
+
+  <!-- ВТОРНИК -->
+  <div class="day-panel" id="panel-2">
+    <div class="lesson-card">
+      <div class="lesson-left">
+        <div class="lesson-num">1</div>
+        <div class="lesson-info">
+          <div class="lesson-name">Англ.</div>
+          <div class="lesson-groups">1 гр: Ержанқызы А. • 2 гр: Азбебаева А.</div>
+          <div class="lesson-time">08:00 – 08:40</div>
+        </div>
+      </div>
+      <div class="lesson-room">1 гр: 416<br>2 гр: 413</div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-left">
+        <div class="lesson-num">2</div>
+        <div class="lesson-info">
+          <div class="lesson-name">История В.</div>
+          <div class="lesson-groups">Нуралы Ж.</div>
+          <div class="lesson-time">08:45 – 09:25</div>
+        </div>
+      </div>
+      <div class="lesson-room">каб. —</div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-left">
+        <div class="lesson-num">3</div>
+        <div class="lesson-info">
+          <div class="lesson-name">Физика</div>
+          <div class="lesson-groups">Абитова Д.</div>
+          <div class="lesson-time">09:35 – 10:15</div>
+        </div>
+      </div>
+      <div class="lesson-room">каб. —</div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-left">
+        <div class="lesson-num">4</div>
+        <div class="lesson-info">
+          <div class="lesson-name">Геометрия</div>
+          <div class="lesson-groups">Насимулина А.</div>
+          <div class="lesson-time">10:20 – 11:00</div>
+        </div>
+      </div>
+      <div class="lesson-room">каб. —</div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-left">
+        <div class="lesson-num">5</div>
+        <div class="lesson-info">
+          <div class="lesson-name">Физ/ра</div>
+          <div class="lesson-groups">Сенбекулы К.</div>
+          <div class="lesson-time">11:05 – 11:45</div>
+        </div>
+      </div>
+      <div class="lesson-room">каб. —</div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-left">
+        <div class="lesson-num">6</div>
+        <div class="lesson-info">
+          <div class="lesson-name">Русская лит.</div>
+          <div class="lesson-groups">Чукаева А.</div>
+          <div class="lesson-time">11:55 – 12:35</div>
+        </div>
+      </div>
+      <div class="lesson-room">каб. —</div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-left">
+        <div class="lesson-num">7</div>
+        <div class="lesson-info">
+          <div class="lesson-name">Инф.</div>
+          <div class="lesson-groups">1 гр: Буркеева А. • 2 гр: Байшенова Р.</div>
+          <div class="lesson-time">12:40 – 13:20</div>
+        </div>
+      </div>
+      <div class="lesson-room">1 гр: —<br>2 гр: 325</div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-left">
+        <div class="lesson-num">8</div>
+        <div class="lesson-info">
+          <div class="lesson-name">Закон IV неделя</div>
+          <div class="lesson-groups">Нуралы Ж.</div>
+          <div class="lesson-time">13:30 – 14:10</div>
+        </div>
+      </div>
+      <div class="lesson-room">каб. —</div>
+    </div>
+  </div>
+
+  <!-- СРЕДА -->
+  <div class="day-panel" id="panel-3">
+    <div class="lesson-card">
+      <div class="lesson-left">
+        <div class="lesson-num">1</div>
+        <div class="lesson-info">
+          <div class="lesson-name">Алгебра</div>
+          <div class="lesson-groups">Насимулина А.</div>
+          <div class="lesson-time">08:00 – 08:40</div>
+        </div>
+      </div>
+      <div class="lesson-room">каб. —</div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-left">
+        <div class="lesson-num">2</div>
+        <div class="lesson-info">
+          <div class="lesson-name">Англ.</div>
+          <div class="lesson-groups">1 гр: Ержанқызы А. • 2 гр: Азбебаева А.</div>
+          <div class="lesson-time">08:45 – 09:25</div>
+        </div>
+      </div>
+      <div class="lesson-room">1 гр: 416<br>2 гр: 413</div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-left">
+        <div class="lesson-num">3</div>
+        <div class="lesson-info">
+          <div class="lesson-name">Казах. яз</div>
+          <div class="lesson-groups">1 гр: Касен А. • 2 гр: Мейрамбаева С.</div>
+          <div class="lesson-time">09:35 – 10:15</div>
+        </div>
+      </div>
+      <div class="lesson-room">1 гр: 311<br>2 гр: —</div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-left">
+        <div class="lesson-num">4</div>
+        <div class="lesson-info">
+          <div class="lesson-name">Физика</div>
+          <div class="lesson-groups">Абитова Д.</div>
+          <div class="lesson-time">10:20 – 11:00</div>
+        </div>
+      </div>
+      <div class="lesson-room">каб. —</div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-left">
+        <div class="lesson-num">5</div>
+        <div class="lesson-info">
+          <div class="lesson-name">Химия</div>
+          <div class="lesson-groups">Анапиянова А.</div>
+          <div class="lesson-time">11:05 – 11:45</div>
+        </div>
+      </div>
+      <div class="lesson-room">каб. —</div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-left">
+        <div class="lesson-num">6</div>
+        <div class="lesson-info">
+          <div class="lesson-name">Русс. яз.</div>
+          <div class="lesson-groups">Чукаева А.</div>
+          <div class="lesson-time">11:55 – 12:35</div>
+        </div>
+      </div>
+      <div class="lesson-room">каб. —</div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-left">
+        <div class="lesson-num">7</div>
+        <div class="lesson-info">
+          <div class="lesson-name">Безопасность III неделя</div>
+          <div class="lesson-groups">Егимбаева А.</div>
+          <div class="lesson-time">12:40 – 13:20</div>
+        </div>
+      </div>
+      <div class="lesson-room">каб. —</div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-left">
+        <div class="lesson-num">8</div>
+        <div class="lesson-info">
+          <div class="lesson-name">—</div>
+          <div class="lesson-groups">Нет урока</div>
+          <div class="lesson-time">13:30 – 14:10</div>
+        </div>
+      </div>
+      <div class="lesson-room">—</div>
+    </div>
+  </div>
+
+  <!-- ЧЕТВЕРГ -->
+  <div class="day-panel" id="panel-4">
+    <div class="lesson-card">
+      <div class="lesson-left">
+        <div class="lesson-num">1</div>
+        <div class="lesson-info">
+          <div class="lesson-name">Физ/ра</div>
+          <div class="lesson-groups">Сенбекулы К.</div>
+          <div class="lesson-time">08:00 – 08:40</div>
+        </div>
+      </div>
+      <div class="lesson-room">каб. —</div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-left">
+        <div class="lesson-num">2</div>
+        <div class="lesson-info">
+          <div class="lesson-name">История К.</div>
+          <div class="lesson-groups">Нуралы Ж.</div>
+          <div class="lesson-time">08:45 – 09:25</div>
+        </div>
+      </div>
+      <div class="lesson-room">каб. 326</div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-left">
+        <div class="lesson-num">3</div>
+        <div class="lesson-info">
+          <div class="lesson-name">Русс. яз.</div>
+          <div class="lesson-groups">Чукаева А.</div>
+          <div class="lesson-time">09:35 – 10:15</div>
+        </div>
+      </div>
+      <div class="lesson-room">каб. —</div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-left">
+        <div class="lesson-num">4</div>
+        <div class="lesson-info">
+          <div class="lesson-name">Алгебра</div>
+          <div class="lesson-groups">Насимулина А.</div>
+          <div class="lesson-time">10:20 – 11:00</div>
+        </div>
+      </div>
+      <div class="lesson-room">каб. —</div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-left">
+        <div class="lesson-num">5</div>
+        <div class="lesson-info">
+          <div class="lesson-name">Биология</div>
+          <div class="lesson-groups">Тунгатова А.</div>
+          <div class="lesson-time">11:05 – 11:45</div>
+        </div>
+      </div>
+      <div class="lesson-room">каб. —</div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-left">
+        <div class="lesson-num">6</div>
+        <div class="lesson-info">
+          <div class="lesson-name">Казах. яз</div>
+          <div class="lesson-groups">1 гр: Касен А. • 2 гр: Мейрамбаева С.</div>
+          <div class="lesson-time">11:55 – 12:35</div>
+        </div>
+      </div>
+      <div class="lesson-room">1 гр: 311<br>2 гр: —</div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-left">
+        <div class="lesson-num">7</div>
+        <div class="lesson-info">
+          <div class="lesson-name">Русская лит.</div>
+          <div class="lesson-groups">Чукаева А.</div>
+          <div class="lesson-time">12:40 – 13:20</div>
+        </div>
+      </div>
+      <div class="lesson-room">каб. —</div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-left">
+        <div class="lesson-num">8</div>
+        <div class="lesson-info">
+          <div class="lesson-name">—</div>
+          <div class="lesson-groups">Нет урока</div>
+          <div class="lesson-time">13:30 – 14:10</div>
+        </div>
+      </div>
+      <div class="lesson-room">—</div>
+    </div>
+  </div>
+
+  <!-- ПЯТНИЦА -->
+  <div class="day-panel" id="panel-5">
+    <div class="lesson-card">
+      <div class="lesson-left">
+        <div class="lesson-num">1</div>
+        <div class="lesson-info">
+          <div class="lesson-name">Русская лит.</div>
+          <div class="lesson-groups">Чукаева А.</div>
+          <div class="lesson-time">08:00 – 08:40</div>
+        </div>
+      </div>
+      <div class="lesson-room">каб. —</div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-left">
+        <div class="lesson-num">2</div>
+        <div class="lesson-info">
+          <div class="lesson-name">Худ. труд</div>
+          <div class="lesson-groups">Мальчики: Касымбеков К. • Девочки: Утегенова Т.</div>
+          <div class="lesson-time">08:45 – 09:25</div>
+        </div>
+      </div>
+      <div class="lesson-room">М: 127<br>Д: 130</div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-left">
+        <div class="lesson-num">3</div>
+        <div class="lesson-info">
+          <div class="lesson-name">Казах. яз</div>
+          <div class="lesson-groups">1 гр: Касен А. • 2 гр: Мейрамбаева С.</div>
+          <div class="lesson-time">09:35 – 10:15</div>
+        </div>
+      </div>
+      <div class="lesson-room">1 гр: 311<br>2 гр: —</div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-left">
+        <div class="lesson-num">4</div>
+        <div class="lesson-info">
+          <div class="lesson-name">Биология</div>
+          <div class="lesson-groups">Тунгатова А.</div>
+          <div class="lesson-time">10:20 – 11:00</div>
+        </div>
+      </div>
+      <div class="lesson-
